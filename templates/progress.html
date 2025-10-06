@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Прогресс курса{% endblock %}
+{% block content %}
+<h2>Прогресс курса</h2>
+<p>Статус прохождения модулей:</p>
+
+<div class="mb-3">
+  <label class="form-label">Модуль 1 — Введение</label>
+  <div class="progress">
+    <div class="progress-bar bg-success" role="progressbar" style="width: 22%;">22%</div>
+  </div>
+</div>
+
+<div class="mb-3">
+  <label class="form-label">Модуль 2 — Основы HTML/CSS</label>
+  <div class="progress">
+    <div class="progress-bar bg-info" role="progressbar" style="width: 12%;">12%</div>
+  </div>
+</div>
+
+<div class="mb-3">
+  <label class="form-label">Модуль 3 — JavaScript</label>
+  <div class="progress">
+    <div class="progress-bar bg-warning" role="progressbar" style="width: 2%;">2%</div>
+  </div>
+</div>
+
+<hr>
+<p><small class="text-muted">Процесс прохождение курсов</small></p>
+{% endblock %}

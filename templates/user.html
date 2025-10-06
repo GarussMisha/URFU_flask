@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Профиль пользователя{% endblock %}
+{% block content %}
+<h2>Информация о пользователе</h2>
+
+<h5>Данные, полученные сервером</h5>
+<ul>
+  <li><strong>IP:</strong> {{ ip }}</li>
+  <li><strong>User‑Agent:</strong> {{ ua }}</li>
+  <li><strong>Accept‑Language:</strong> {{ lang }}</li>
+</ul>
+
+<h5>Данные, полученные из браузера (клиент)</h5>
+<table class="table table-sm">
+  <tbody>
+    <tr><th>navigator.userAgent</th><td id="js-ua">—</td></tr>
+    <tr><th>navigator.platform</th><td id="js-platform">—</td></tr>
+    <tr><th>navigator.language</th><td id="js-language">—</td></tr>
+    <tr><th>navigator.languages</th><td id="js-languages">—</td></tr>
+    <tr><th>navigator.cookieEnabled</th><td id="js-cookies">—</td></tr>
+    <tr><th>navigator.onLine</th><td id="js-online">—</td></tr>
+    <tr><th>screen.width × height</th><td id="js-screen">—</td></tr>
+    <tr><th>devicePixelRatio</th><td id="js-dpr">—</td></tr>
+    <tr><th>network (effectiveType)</th><td id="js-network">—</td></tr>
+  </tbody>
+</table>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = navigator;
+  document.getElementById('js-ua').textContent = nav.userAgent || '';
+  document.getElementById('js-platform').textContent = nav.platform || '';
+  document.getElementById('js-language').textContent = nav.language || '';
+  document.getElementById('js-languages').textContent = (nav.languages || []).join(', ');
+  document.getElementById('js-cookies').textContent = nav.cookieEnabled ? 'yes' : 'no';
+  document.getElementById('js-online').textContent = nav.onLine ? 'online' : 'offline';
+  document.getElementById('js-screen').textContent = (screen.width || 0) + ' × ' + (screen.height || 0);
+  document.getElementById('js-dpr').textContent = window.devicePixelRatio || 1;
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  document.getElementById('js-network').textContent = connection ? (connection.effectiveType || '') : 'n/a';
+});
+</script>
+{% endblock %}
